@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sky High Airlines</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo" onclick="showPage('home')">
+            Sky<br>
+            High
+        </div>
+
+        <nav>
+            <button onclick="showPage('home')">Home</button>
+            <button onclick="showPage('search')">Book</button>
+            <button onclick="showPage('manage')">Manage</button>
+            <button onclick="showPage('checkin')">Check-in</button>
+            <button onclick="showPage('status')">Flight Status</button>
+        </nav>
+
+        <div class="login-area">
+            <button onclick="openLogin()">Login</button>
+            <button onclick="openSignin()">Sign in</button>
+        </div>
+
+    </header>
+
+
+    <!-- ================= HOME PAGE ================= -->
+
+    <section id="home" class="page active">
+
+        <div class="hero">
+
+            <div class="hero-content">
+
+                <h1>
+                    Travel solo , Travel Adventurously
+                </h1>
+
+                <p>
+                    Welcome to your one-stop resource for a
+                    life-changing journey
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div class="home-section">
+
+            <div class="home-text">
+
+                <h2>
+                    Fly to your dream destinations
+                </h2>
+
+                <p>
+                    Fly to your dream destinations with comfort,
+                    safety, and the best fares. Enjoy a smooth
+                    journey and world-class service every time
+                    you travel with us.
+                </p>
+
+                <button class="gradient-button"
+                    onclick="showPage('search')">
+                    SEARCH FLIGHTS
+                </button>
+
+            </div>
+
+
+            <div class="subscribe">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="First name">
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email">
+
+                <button
+                    class="subscribe-button"
+                    onclick="subscribe()">
+                    Subscribe
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= SEARCH FLIGHTS ================= -->
+
+    <section id="search" class="page">
+
+        <div class="search-page">
+
+            <h1>SEARCH FLIGHTS</h1>
+
+
+            <div class="trip-options">
+
+                <label>
+                    <input
+                        type="radio"
+                        name="trip"
+                        checked>
+                    One way
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="trip">
+                    Round trip
+                </label>
+
+                <label>
+                    <input
+                        type="radio"
+                        name="trip">
+                    Multi city
+                </label>
+
+            </div>
+
+
+            <!-- FROM TO -->
+
+            <div class="from-to">
+
+                <input
+                    type="text"
+                    id="from"
+                    placeholder="FROM">
+
+                <button onclick="swapCities()">
+                    ⇄
+                </button>
+
+                <input
+                    type="text"
+                    id="to"
+                    placeholder="TO">
+
+            </div>
+
+
+            <!-- DATE -->
+
+            <div class="date-container">
+
+                <div>
+                    <label>Depart</label>
+
+                    <input
+                        type="date"
+                        id="depart">
+                </div>
+
+
+                <div>
+                    <label>Return</label>
+
+                    <input
+                        type="date"
+                        id="returnDate">
+                </div>
+
+            </div>
+
+
+            <!-- PASSENGERS -->
+
+            <div class="field">
+
+                <label>Passenger(s)</label>
+
+                <select id="passengers">
+
+                    <option>Adult 1</option>
+                    <option>Adult 2</option>
+                    <option>Adult 3</option>
+                    <option>Adult 4</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- CLASS -->
+
+            <div class="field">
+
+                <label>Class</label>
+
+                <select>
+
+                    <option>Economy</option>
+                    <option>Premium Economy</option>
+                    <option>Business</option>
+
+                </select>
+
+            </div>
+
+
+            <!-- PAYMENT -->
+
+            <div class="two-fields">
+
+                <div class="field">
+
+                    <label>Pay by</label>
+
+                    <select>
+
+                        <option>Cash</option>
+                        <option>Card</option>
+                        <option>UPI</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>Concession Type</label>
+
+                    <select>
+
+                        <option>NONE</option>
+                        <option>Student</option>
+                        <option>Senior Citizen</option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROMO -->
+
+            <input
+                class="promo"
+                type="text"
+                placeholder="+ ADD Promo code">
+
+
+            <button
+                class="gradient-button"
+                onclick="searchFlight()">
+
+                Search
+
+            </button>
+
+
+            <div id="searchResult"></div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= MANAGE BOOKING ================= -->
+
+    <section id="manage" class="page simple-page">
+
+        <h1>MANAGE BOOKING</h1>
+
+        <div class="simple-form">
+
+            <label>
+                Booking reference number (PNR) *
+            </label>
+
+            <input
+                type="text"
+                id="pnr"
+                placeholder="Eg: JFDE2v">
+
+
+            <label>
+                Last name *
+            </label>
+
+            <input
+                type="text"
+                id="lastName">
+
+
+            <button
+                class="gradient-button"
+                onclick="manageBooking()">
+
+                Submit
+
+            </button>
+
+            <p id="manageResult"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= CHECK IN ================= -->
+
+    <section id="checkin" class="page simple-page">
+
+        <h1>CHECK - IN</h1>
+
+        <div class="simple-form">
+
+            <label>
+                Booking reference / Ticket Number *
+            </label>
+
+            <input
+                type="text"
+                id="ticket"
+                placeholder="Eg: A1B2C3/098745612356">
+
+
+            <label>
+                Last name *
+            </label>
+
+            <input
+                type="text"
+                id="checkLastName">
+
+
+            <button
+                class="gradient-button"
+                onclick="checkIn()">
+
+                Submit
+
+            </button>
+
+            <p id="checkResult"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FLIGHT STATUS ================= -->
+
+    <section id="status" class="page simple-page">
+
+        <h1>FLIGHT STATUS</h1>
+
+        <div class="simple-form">
+
+            <label>
+                Flight number *
+            </label>
+
+            <input
+                type="text"
+                id="flightNumber"
+                placeholder="Eg: AI 98656">
+
+
+            <label>
+                Select date *
+            </label>
+
+            <input
+                type="date"
+                id="statusDate">
+
+
+            <button
+                class="gradient-button"
+                onclick="flightStatus()">
+
+                SHOW FLIGHT
+
+            </button>
+
+            <p id="statusResult"></p>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= LOGIN ================= -->
+
+    <div id="loginBox" class="modal">
+
+        <div class="modal-content">
+
+            <button
+                class="close"
+                onclick="closeLogin()">
+                ×
+            </button>
+
+            <h2>Login</h2>
+
+            <input
+                type="email"
+                placeholder="Email">
+
+            <input
+                type="password"
+                placeholder="Password">
+
+            <button
+                class="gradient-button"
+                onclick="loginMessage()">
+
+                Login
+
+            </button>
+
+            <p id="loginMessage"></p>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        © 2026 Sky High Airlines
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
